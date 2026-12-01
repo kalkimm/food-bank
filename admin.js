@@ -206,6 +206,23 @@
     await Promise.all([loadSettings(), loadProducts(), loadBlocked()]);
     await loadClaims();
     startRealtime();
+    await openOrderFromLink();
+  }
+
+  // Link from the WhatsApp message: admin.html?order=123 downloads that order's PDF
+  async function openOrderFromLink() {
+    let id = null;
+    try { id = new URLSearchParams(location.search).get('order'); } catch (e) { return; }
+    if (!id || !/^\d+$/.test(id)) return;
+    try { history.replaceState(null, '', location.pathname); } catch (e) { /* ignore */ }
+    const { data, error } = await client
+      .from('claims')
+      .select(CLAIM_COLUMNS)
+      .eq('id', Number(id))
+      .maybeSingle();
+    if (error) return toast('Could not open order #' + id + ': ' + errMsg(error), true);
+    if (!data) return toast('Order #' + id + ' was not found. It may have been deleted.', true);
+    downloadPdf(data);
   }
 
   // ---------- navigation ----------
