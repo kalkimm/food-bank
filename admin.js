@@ -321,6 +321,26 @@
     });
   }
 
+  // ---------- PDF for one order ----------
+  function downloadPdf(c) {
+    if (!window.OrderPdf) return toast('The PDF maker could not load. Check your internet and refresh.', true);
+    const s = state.settings || {};
+    try {
+      window.OrderPdf.download(c, {
+        pickupLocation: s.pickup_location,
+        pickupNote: s.pickup_note,
+        whatsapp: s.whatsapp_number
+      });
+      toast('PDF downloaded for order #' + c.id);
+    } catch (e) {
+      toast('Could not make the PDF: ' + errMsg(e), true);
+    }
+  }
+
+  function pdfButton(c, text) {
+    return h('button', { type: 'button', class: 'btn small', text: text || 'PDF', onclick: () => downloadPdf(c) });
+  }
+
   // ---------- dashboard ----------
   function renderDashboard() {
     const all = state.claims;
@@ -419,6 +439,7 @@
         h('td', { text: itemsText(c) }),
         h('td', null, h('div', { class: 'actions' },
           statusButton(c, true),
+          pdfButton(c, 'PDF'),
           h('button', { type: 'button', class: 'btn small', text: 'Block ID', onclick: () => blockId(c.student_id) }),
           h('button', { type: 'button', class: 'btn small danger', text: 'Delete', onclick: () => deleteOrder(c) })
         ))
@@ -493,7 +514,9 @@
       box.append(h('div', { class: 'order-block' },
         h('div', { class: 'top' },
           h('div', null, h('strong', { text: 'Order #' + c.id }), ' ', badge(c.status)),
-          statusButton(c, true)
+          h('div', { class: 'actions', style: 'display:flex;gap:6px;flex-wrap:wrap' },
+            statusButton(c, true),
+            pdfButton(c, 'Download PDF'))
         ),
         h('div', { class: 'muted small', text: formatTime(c.claimed_at) }),
         h('ul', { style: 'margin:8px 0 0;padding-left:20px' },
@@ -879,6 +902,13 @@
       }).eq('id', 1);
       if (error) throw error;
       $('set-wa').value = wa;
+      state.settings = Object.assign({}, state.settings, {
+        claims_open: $('set-open').checked,
+        claims_per_month: limit,
+        pickup_location: location,
+        pickup_note: $('set-pickup').value.trim(),
+        whatsapp_number: wa
+      });
       toast('Settings saved');
     } catch (e) {
       toast(errMsg(e), true);

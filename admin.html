@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex">
   <title>Food Bank UiTMCS 2 Admin</title>
+  <link rel="icon" href="logo.jpg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -16,7 +17,10 @@
   <!-- ===== Login ===== -->
   <section id="login-view" hidden>
     <div class="container" style="padding-top:48px">
-      <div class="brand" style="margin-bottom:6px">Food Bank UiTMCS 2</div>
+      <div class="brand" style="margin-bottom:10px">
+        <img class="brand-logo" src="logo.jpg" alt="" width="44" height="44">
+        <span>Food Bank UiTMCS 2</span>
+      </div>
       <h1>Admin login</h1>
       <form id="login-form" class="card" novalidate>
         <label for="login-email" style="margin-top:0">Email</label>
@@ -33,7 +37,10 @@
   <div id="app-view" class="shell" hidden>
     <aside class="sidebar">
       <div class="side-brand">
-        <span class="brand">Food Bank UiTMCS 2</span>
+        <span class="brand">
+          <img class="brand-logo" src="logo.jpg" alt="" width="36" height="36">
+          <span>Food Bank UiTMCS 2</span>
+        </span>
         <span class="muted small">Admin</span>
       </div>
       <nav class="nav" aria-label="Admin sections">
@@ -226,6 +233,9 @@
 
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdn.jsdelivr.net/npm/exceljs@4.4.0/dist/exceljs.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
+  <script src="pdf-logo.js"></script>
+  <script src="order-pdf.js"></script>
   <script src="config.js"></script>
   <script src="admin.js"></script>
 </body>
