@@ -69,7 +69,7 @@
     order.items.forEach((i) => lines.push('- ' + i.name + ' x' + i.quantity));
     lines.push('Ordered: ' + formatTime(order.claimed_at));
     lines.push('');
-    lines.push('Order PDF (admin login needed):');
+    lines.push('Order PDF:');
     lines.push(new URL('admin.html', location.href).href.split('#')[0] + '?order=' + order.claim_id);
     return 'https://wa.me/' + String(number).replace(/\D/g, '') +
       '?text=' + encodeURIComponent(lines.join('\n'));
